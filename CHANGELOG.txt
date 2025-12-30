@@ -1,0 +1,74 @@
+## 0.1.2
+- Fix IPv6 range calculation: use explicit IPv6Address/IPv4Address for proper validation
+- Fix visited set race condition: share set across siblings to detect diamond dependencies
+- Fix dual-stack double-counting: take max of IPv4/IPv6 per direction (not sum of all 4)
+- Add TypedDict definitions for FirewallAddress, FirewallAddress6, FirewallPolicy, etc.
+- Add HOST_VERY_LARGE and HOST_LARGE constants to RiskScores dataclass
+- Add address score caching for O(1) lookup of repeated addresses across policies
+- Improve score_from_host_count() documentation for IPv6/IPv4 threshold ordering
+
+## 0.1.1
+- Add IPv6 address support: parse `config firewall address6` section
+- Add IPv6 address group support: parse `config firewall addrgrp6` section
+- Add IPv6 risk scoring with proportional thresholds (/48+, /49-64, /65+)
+- Add `all6` special address handling (equivalent to "all" for IPv6)
+- Add new Excel sheets: "IPv6 Addresses" and "IPv6 Address Groups"
+- Add IPv6 policy fields support: `srcaddr6`, `dstaddr6` in policies
+- Add CIDR6_VERY_LARGE and CIDR6_LARGE constants to RiskScores
+- Update sample_fortigate.conf with IPv6 examples and policies
+- Add comprehensive test suite for IPv6 functionality (37 tests)
+
+## 0.1.0
+- Fix circular reference detection for address groups (now returns score 0)
+- Fix empty group handling (now returns score 0)
+- Fix max recursion depth handling (now returns RISK_UNKNOWN_ADDRESS)
+- Add logging for circular references (DEBUG) and depth exceeded (WARNING) in get_host_count
+
+## 0.0.9
+- Fix service group scoring: now sums all member scores instead of using max (capped at 30)
+
+## 0.0.8
+- Add instant max risk (100) for address groups containing "all" as a member
+
+## 0.0.7
+- Add instant max risk (100) for srcaddr=all, dstaddr=all, or service=ALL
+- Increase interface=any penalty from +5 to +50 per field
+- Expand unencrypted protocols: VNC, LDAP, SNMP, Redis, Memcached, MongoDB, MySQL, MSSQL, PostgreSQL, NFS, NetBIOS, finger, gopher, NNTP, MQTT, etc.
+- Expand unencrypted ports: 31 ports now tracked (was 9)
+- Add encrypted protocol whitelist: ldaps, ssh, sftp, scp, snmpv3, mqtts, wss, rediss
+- Fix address group scoring: now sums total IP exposure instead of using max member score (256 /32s now scores same as 1 /24)
+
+## 0.0.6
+- Fix whitespace trimming in address/service group member lists
+- Change protocol matching to exact match (no more false positives)
+- Add IPv4 validation using ipaddress module
+- Fix multi-space separator handling in subnet notation
+- Add Action and SpecialAddress enums for magic strings
+- Add RiskScores dataclass to centralize risk score constants
+- Add -v/--verbose and -d/--debug CLI flags for logging
+- Add circular reference detection logging (DEBUG level)
+- Improve docstrings for parse_config_section and write_sheet
+
+## 0.0.5
+- Add progress indicator for risk scoring (shown for 100+ policies)
+
+## 0.0.4
+- Add error handling for Excel save (PermissionError, disk space)
+- Add file size limit check (100MB max)
+- Add input validation (is_file check, output extension warning)
+- Add encoding fallback (UTF-8 → latin-1)
+- Add return type to main()
+
+## 0.0.3
+- Optimize column auto-sizing: track widths during write (O(n) vs O(n*m))
+
+## 0.0.2
+- Fix ReDoS vulnerability: use MULTILINE mode with ^ and $ anchors in regex patterns
+- Fix escaped quotes parsing: handle backslash-escaped quotes in values
+
+## 0.0.1
+- Add recursion depth limit to get_address_openness_score and get_service_info
+- Add logging warnings for invalid CIDR/subnet/port values
+
+## 0.0.0
+- Add version, logging module, and named constants for risk scoring thresholds
